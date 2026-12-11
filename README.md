@@ -1,10 +1,10 @@
 # Bikcraft — Site institucional de bicicletas personalizadas
 
-Site multipágina de uma marca fictícia de bicicletas, feito em 2021 como estudo no curso da **Origamid**. Usa só HTML, CSS e JavaScript, com um formulário de contato que envia e-mail por PHP.
+Site multipágina de uma marca fictícia de bicicletas, feito em 2021 como estudo no curso da **Origamid**. A versão de portfólio usa HTML, CSS e JavaScript puros e formulários estáticos do Netlify.
 
 > Projeto de estudo.
 
-![Página inicial da Bikcraft](img/print-home.png)
+![Captura da página inicial da Bikcraft](img/print-home.png)
 
 ## Páginas
 
@@ -43,9 +43,16 @@ Bikecraft/
 
 ## Como rodar
 
-As páginas abrem direto no navegador (`index.html`).
+As páginas abrem direto no navegador (`index.html`). Sem integração, Contato e Orçamento aparecem como demonstração visual e não enviam mensagens. Para gerar a versão estática local:
 
-O formulário precisa de PHP 8:
+```bash
+npm ci
+npm run build
+```
+
+O build copia somente as cinco páginas, CSS, JS e imagens para `dist/`. Sem URL pública, ele mantém os formulários desativados e remove os metadados que dependeriam de um domínio. Para publicar no Netlify futuramente, defina `SITE_URL` com o endereço HTTPS público; no Netlify, a variável `URL` é fornecida pelo serviço. O build de publicação ativa os formulários. Depois do deploy, ative a detecção de formulários no painel e verifique `contato` e `orcamento`. A URL final deve ser adicionada aqui após a publicação.
+
+O envio por PHP é um código legado para hospedagem com servidor próprio e requer PHP 8. Os formulários das páginas atuais estão preparados para Netlify; a opção PHP exige reconectar o `action` dos formulários antes de ser usada:
 
 ```bash
 php -S localhost:8000
@@ -61,10 +68,11 @@ cp .env.example .env
 
 Preencha o `.env` com os dados do seu SMTP (`enviar.php`) ou do SendGrid (`enviar-sendgrid.php`). O `.env` está no `.gitignore` e nunca deve ser versionado. Variáveis já definidas no ambiente do servidor têm prioridade sobre o arquivo.
 
-### Lint e validação
+### Testes e validação
 
 ```bash
 npm ci
+npm test
 npm run lint
 ```
 
@@ -76,13 +84,15 @@ O workflow `.github/workflows/ci.yml` roda, a cada push e pull request:
 
 - `html-validate` e `stylelint` (`npm run lint`);
 - `php -l` em todos os arquivos `.php`;
-- Lighthouse CI (`lighthouserc.json`), com metas de 90 em acessibilidade, performance e boas práticas.
+- testes de build, formulários e metadados (`npm test`);
+- Lighthouse CI (`lighthouserc.json`) nas cinco páginas, com metas de 90 em acessibilidade, performance e boas práticas.
 
 ## Pendências
 
-- Publicar o site (GitHub Pages) e linkar a URL aqui.
-- Formulário na versão estática (Formspree ou Netlify Forms).
-- Imagens em WebP/AVIF com `srcset` e `loading="lazy"`.
+- Publicar no Netlify e linkar a URL aqui (adiado por decisão do autor).
+- Confirmar envio real dos dois formulários no site publicado.
+- Conferir visualmente as cinco páginas em celular, tablet e desktop; atualizar a captura do README.
+- Executar e corrigir Lighthouse nas cinco páginas; confirmar o CI remoto quando o código for publicado.
 - Trocar as bibliotecas vendorizadas (`PHPMailer/`, `sendgrid-php/`) por Composer.
 
 ## O que aprendi
