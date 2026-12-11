@@ -1,1 +1,39 @@
-window.SimpleForm=class{constructor(t){this.config=t,this.form=document.querySelector(t.form),this.form&&"function"==typeof window.fetch&&(this.url=this.form.getAttribute("action"),this.formButton=this.form.querySelector(t.button),this.init())}displayError(){this.form.innerHTML=this.config.erro}displaySuccess(){this.form.innerHTML=this.config.sucesso}getFormValues(){const t=new FormData;return this.form.querySelectorAll("[name]").forEach(e=>{const r=e.getAttribute("name"),n=e.value;t.append(r,n)}),t}validateForm(){const t=this.form.querySelectorAll("[required]");let e=!0;return t.forEach(t=>{e&&(e=!!t.value)}),e}onSendForm(t){t.preventDefault(),t.currentTarget.disabled=!0,t.currentTarget.innerText="Enviando..."}sendForm(t){this.validateForm()&&(this.onSendForm(t),fetch(this.url,{method:"POST",body:this.getFormValues()}).then(t=>{if(!t.ok)throw Error(t.statusText);return t.text()}).then(t=>this.displaySuccess()).catch(t=>{this.displayError()}))}init(){this.sendForm=this.sendForm.bind(this),this.formButton.addEventListener("click",this.sendForm)}}
+window.SimpleForm = class {
+  constructor(config) {
+    this.form = document.querySelector(config.form);
+    if (!this.form) return;
+    this.button = this.form.querySelector(config.button);
+    this.error = config.erro;
+    this.success = config.sucesso;
+    this.form.addEventListener('submit', (event) => this.send(event));
+  }
+
+  async send(event) {
+    if (!window.fetch) return;
+    event.preventDefault();
+    if (this.button.disabled) return;
+    if (!this.form.reportValidity()) return;
+    this.button.disabled = true;
+    this.button.textContent = 'Enviando...';
+    try {
+      const data = new FormData(this.form);
+      const response = await fetch(this.form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString()
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      this.form.innerHTML = this.success;
+    } catch (error) {
+      this.button.disabled = false;
+      this.button.textContent = 'Enviar';
+      let feedback = this.form.querySelector('[role="alert"]');
+      if (!feedback) {
+        feedback = document.createElement('div');
+        feedback.setAttribute('role', 'alert');
+        this.form.appendChild(feedback);
+      }
+      feedback.innerHTML = this.error;
+    }
+  }
+};
