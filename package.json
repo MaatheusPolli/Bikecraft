@@ -5,6 +5,8 @@
   "description": "Site institucional estático da Bikecraft (estudo Origamid)",
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js",
     "lint:html": "html-validate \"*.html\"",
     "lint:css": "stylelint \"css/*.css\" --allow-empty-input",
     "lint": "npm run lint:html && npm run lint:css"
