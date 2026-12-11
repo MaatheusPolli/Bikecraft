@@ -17,6 +17,7 @@
 
 		<link rel="stylesheet" href="css/style.css">
 		<link rel="stylesheet" href="css/modo-escuro.css">
+		<link rel="stylesheet" href="css/demo.css">
 		<script>document.documentElement.classList.add("js");</script>
 	</head>
 	<body>
@@ -52,7 +53,7 @@
 			<div class="grid-5 produto_icone"><img src="img/produtos/passeio.svg" alt="Icone Passeio"></div>
 			<div class="grid-8"><picture><source type="image/webp" srcset="img/produtos/bikcraft-passeio-2.webp"><img src="img/produtos/bikcraft-passeio-2.jpg" alt="Bikcraft Passeio" loading="lazy"></picture></div>
 			<div class="grid-8 produto_info">
-				<p>No mundo atual, a contínua expansão de nossa atividade cumpre um papel essencial na formula da gestão inovadora da qual fazemos parte inovadora da qual fazemos parte.</p>
+				<p>Para trajetos urbanos, a linha Passeio combina posição confortável, componentes práticos e espaço para personalização.</p>
 				<ul>
 					<li>Conforto</li>
 					<li>Velocidade</li>
@@ -70,7 +71,7 @@
 			<div class="grid-5 produto_icone"><img src="img/produtos/esporte.svg" alt="Icone Esporte"></div>
 			<div class="grid-8"><picture><source type="image/webp" srcset="img/produtos/bikcraft-esporte-2.webp"><img src="img/produtos/bikcraft-esporte-2.jpg" alt="Bikcraft Esporte" loading="lazy"></picture></div>
 			<div class="grid-8 produto_info">
-				<p>No mundo atual, a contínua expansão de nossa atividade cumpre um papel essencial na formula da gestão inovadora da qual fazemos parte inovadora da qual fazemos parte.</p>
+				<p>A linha Esporte reúne geometria ágil e visual leve para quem prefere pedalar com ritmo e precisão.</p>
 				<ul>
 					<li>Conforto</li>
 					<li>Velocidade</li>
@@ -88,7 +89,7 @@
 			<div class="grid-5 produto_icone"><img src="img/produtos/retro.svg" alt="Icone Retro"></div>
 			<div class="grid-8"><picture><source type="image/webp" srcset="img/produtos/bikcraft-retro-2.webp"><img src="img/produtos/bikcraft-retro-2.jpg" alt="Bikcraft Retro" loading="lazy"></picture></div>
 			<div class="grid-8 produto_info">
-				<p>No mundo atual, a contínua expansão de nossa atividade cumpre um papel essencial na formula da gestão inovadora da qual fazemos parte inovadora da qual fazemos parte.</p>
+				<p>A linha Retrô traz referências clássicas com opções de acabamento, cores e acessórios para um projeto pessoal.</p>
 				<ul>
 					<li>Conforto</li>
 					<li>Velocidade</li>
@@ -101,7 +102,9 @@
 		<section class="orcamento">
 			<div class="container">
 				<h2 class="subtitulo">Orçamento</h2>
-				<form id="form_orcamento" method="POST" action="./enviar.php" class="form grid-8 formphp">
+				<p class="form-demo-notice">Demonstração visual: o pedido de orçamento será ativado após a publicação.</p>
+				<form id="form_orcamento" name="orcamento" method="POST" action="/produtos.html" data-netlify="true" netlify-honeypot="leaveblank" class="form grid-8 formphp" inert>
+					<input type="hidden" name="form-name" value="orcamento">
 					<label for="nome">Nome</label>
 					<input type="text" id="nome" name="nome" required>
 					<label for="email">E-mail</label>
@@ -116,13 +119,12 @@
 
 					<label for="mensagem">Mensagem</label>
 					<textarea id="mensagem" name="mensagem" required></textarea>
-					<button id="enviar" name="enviar" type="submit" class="btn">Enviar</button>
+					<button id="enviar" name="enviar" type="submit" class="btn" disabled>Enviar</button>
 				</form>
 
 				<div class="orcamento_dados grid-8">
-					<h3>Dados</h3>
-					<span>+55 21 93223 3232</span>
-					<span>orcamento@bikcraft.com</span>
+					<h3>Projeto de estudo</h3>
+					<p>Escolha cores, estilo, medidas e acessórios para imaginar sua Bikcraft personalizada.</p>
 					<h3>Monte a sua Bikcraft</h3>
 					<p>Escolha as especificações:</p>
 					<ul>
@@ -149,26 +151,10 @@
 
 					<div class="grid-8 footer_historia">
 						<h3>Nossa História</h3>
-						<p>O verdadeiro segredo da felicidade está em ter um genuíno interesse por todos os detalhes da vida cotidiana cotidiana. interesse por todos os detalhes da vida cotidiana cotidiana.</p>
+						<p>A Bikcraft é uma marca fictícia criada para explorar design responsivo, navegação e interações em um site institucional.</p>
 					</div>
 
-					<div class="grid-4 footer_contato">
-						<h3>Contato</h3>
-						<ul>
-							<li>- 21 23232-4343</li>
-							<li>- contato@bikcraft.com</li>
-							<li>- Botafago - RJ</li>
-						</ul>
-					</div>
-
-					<div class="grid-4 footer_redes">
-						<h3>Contato</h3>
-						<ul>
-							<li><a href="http://facebook.com" target="_blank"><img src="img/redes-sociais/facebook.svg" alt="Facebook Bikcraft"></a></li>
-							<li><a href="http://instagram.com" target="_blank"><img src="img/redes-sociais/instagram.svg" alt="Instagram Bikcraft"></a></li>
-							<li><a href="http://twitter.com" target="_blank"><img src="img/redes-sociais/twitter.svg" alt="Twitter Bikcraft"></a></li>
-						</ul>
-					</div>
+					<div class="grid-4 footer_contato"><h3>Projeto</h3><p>Marca fictícia criada para estudo de HTML, CSS e JavaScript.</p></div>
 
 				</div>
 			</div>
