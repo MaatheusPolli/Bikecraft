@@ -2,4 +2,5 @@
 planejamento.md
 .env
 node_modules/
+dist/
 docs/post-linkedin.md
