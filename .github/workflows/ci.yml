@@ -41,5 +41,13 @@ jobs:
         with:
           node-version: 20
 
+      - run: npm ci
+
+      - run: npm test
+
+      - run: npm run build
+        env:
+          SITE_URL: https://example.netlify.app
+
       - name: Lighthouse CI nas páginas estáticas
         run: npx -y @lhci/cli@0.14.0 autorun --config=lighthouserc.json
